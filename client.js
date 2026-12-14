@@ -2061,14 +2061,14 @@ window.__ModuleLoader__.load({
         // must not let two instances answer the same key event.
         const { card } = resolveComposer()
         if (!claimComposer({ card, editable: null })) return
-        document.addEventListener('keydown', onKey, true)
+        window.addEventListener('keydown', onKey, true)
         document.addEventListener('beforeinput', onBeforeInput, true)
         document.addEventListener('pointerdown', onPointerDown, true)
         return () => {
           disposed = true
           if (card !== null && card[DRIVER] === token) delete card[DRIVER]
           if (descentRaf !== 0) cancelAnimationFrame(descentRaf)
-          document.removeEventListener('keydown', onKey, true)
+          window.removeEventListener('keydown', onKey, true)
           document.removeEventListener('beforeinput', onBeforeInput, true)
           document.removeEventListener('pointerdown', onPointerDown, true)
         }
@@ -2421,8 +2421,8 @@ window.__ModuleLoader__.load({
           }, BULLET_CHARS.map(b => h('option', { key: b, value: b }, b)))))
       }
       const keyRows = [
-        { keys: ['Shift', 'Enter'], desc: t('keyContinue') },
-        { keys: ['Shift', 'Enter'], desc: t('keyExit') },
+        { keys: ['Enter'], desc: t('keyContinue') },
+        { keys: ['Enter'], desc: t('keyExit') },
         { keys: ['Backspace'], desc: t('keyBackspace') },
         { keys: ['←', '→'], desc: t('keyArrow') },
         { keys: ['Tab'], altKeys: ['Shift', 'Tab'], desc: t('keyLevel') },
