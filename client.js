@@ -1821,9 +1821,9 @@ window.__ModuleLoader__.load({
           if (editable === null) return
           if (e.key !== 'Enter'
             && (exitPendingClearingKey.test(e.key) || e.key.length === 1)) exitPending = false
-          // Submit (plain Enter) clears the draft: the stale exitPending
-          // must not leak into the next message's first Shift+Enter.
-          if (e.key === 'Enter' && !e.shiftKey) exitPending = false
+          // Submit (Cmd/Ctrl+Enter) clears the draft: the stale exitPending
+          // must not leak into the next message's first Enter/Shift+Enter.
+          if (e.key === 'Enter' && accelerated(e)) exitPending = false
           // Remember an undo/redo chord: the draft change it is about to
           // cause must not be answered by the renumber reaction. Every other
           // key clears the signal.
@@ -1835,7 +1835,7 @@ window.__ModuleLoader__.load({
           if (keyIsInterceptable(e) && menuOpen()) return
 
           const key = e.key
-          if (key === 'Enter' && e.shiftKey && !e.altKey && !accelerated(e)) {
+          if (key === 'Enter' && !e.altKey && !accelerated(e)) {
             const span = actions.captureInsertion()
             if (span === undefined) return
             const text = liveText(editable)
